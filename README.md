@@ -237,6 +237,10 @@ metadata:
 spec:
   service_type: nodeport
   nodeport_port: 32000
+  extra_settings:
+    - setting: CSRF_TRUSTED_ORIGINS
+      value:
+        - "http://100.83.87.84:32000"
 EOF
 ```
 
