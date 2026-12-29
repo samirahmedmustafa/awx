@@ -267,9 +267,20 @@ kubectl get secret awx-demo-admin-password \
 echo
 ```
 
-(Optional: to change password)
+(Optional): to change password
 ```bash
 kubectl exec -it -n awx deployment/awx-demo-web   -c awx-demo-web -- awx-manage changepassword admin
+```
+
+(Optional): Sync the password to the secret awx-demo-admin-password, so other admins can fetch it
+```bash
+read -rsp "Current AWX admin password: " AWX_PASSWORD
+printf '\n'
+printf '%s' "$AWX_PASSWORD" |
+  kubectl create secret generic awx-demo-admin-password -n awx \
+    --from-file=password=/dev/stdin --dry-run=client -o yaml |
+  kubectl apply -f -
+unset AWX_PASSWORD
 ```
 
 ## 5. Delete the cluster
