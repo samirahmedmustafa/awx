@@ -67,6 +67,12 @@ EOF
 Create the containerd service unit:
 
 ```bash
+sudo mkdir -p /product/containerd/data /etc/containerd
+sudo containerd config default | sudo tee /etc/containerd/config.toml >/dev/null
+sudo sed -i 's|^root = "/var/lib/containerd"|root = "/product/containerd/data"|' /etc/containerd/config.toml
+```
+
+```bash
 sudo tee /etc/systemd/system/containerd.service >/dev/null <<'EOF'
 [Unit]
 Description=containerd container runtime
@@ -74,7 +80,7 @@ After=network.target local-fs.target
 
 [Service]
 ExecStartPre=-/sbin/modprobe overlay
-ExecStart=/usr/bin/containerd
+ExecStart=/usr/bin/containerd --config /product/containerd/config.toml
 Type=notify
 Delegate=yes
 KillMode=process
