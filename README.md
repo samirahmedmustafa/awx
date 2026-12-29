@@ -267,6 +267,11 @@ kubectl get secret awx-demo-admin-password \
 echo
 ```
 
+(Optional: to change password)
+```bash
+kubectl exec -it -n awx deployment/awx-demo-web   -c awx-demo-web -- awx-manage changepassword admin
+```
+
 ## 5. Delete the cluster
 
 To remove the kind cluster and its resources:
