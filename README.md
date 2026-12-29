@@ -69,7 +69,8 @@ Create the containerd service unit:
 ```bash
 sudo mkdir -p /product/containerd/data /etc/containerd
 sudo containerd config default | sudo tee /etc/containerd/config.toml >/dev/null
-sudo sed -i 's|^root = "/var/lib/containerd"|root = "/product/containerd/data"|' /etc/containerd/config.toml
+sudo sed -i -E 's|^root[[:space:]]*=.*$|root = "/product/containerd/data"|' /etc/containerd/config.toml
+grep -n '^root[[:space:]]*=' /etc/containerd/config.toml
 ```
 
 ```bash
