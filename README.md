@@ -81,7 +81,7 @@ After=network.target local-fs.target
 
 [Service]
 ExecStartPre=-/sbin/modprobe overlay
-ExecStart=/usr/bin/containerd --config /product/containerd/config.toml
+ExecStart=/usr/bin/containerd
 Type=notify
 Delegate=yes
 KillMode=process
